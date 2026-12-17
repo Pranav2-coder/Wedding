@@ -62,39 +62,6 @@ export const weddingData = {
     scrollCue: 'Save the Date',
   },
 
-  /* ── Wedding patrika (interactive booklet) ─────────────────────────────── */
-  patrika: {
-    coverTitle: 'Wedding Patrika',
-    coverSubtitle: 'A humble invitation',
-    openHint: 'Tap to open the patrika',
-    closeLabel: 'Close patrika',
-    prevLabel: 'Previous page',
-    nextLabel: 'Next page',
-    pages: [
-      {
-        kicker: 'With divine blessings',
-        title: 'Shubh Vivah',
-        body:
-          'With the blessings of our elders and the grace of the Almighty, we invite you to share in the joy of our wedding celebration.',
-        signature: 'The families of Manish & Eshika',
-      },
-      {
-        kicker: 'The auspicious union',
-        title: 'Manish weds Eshika',
-        body:
-          'Your presence and blessings will make our special day even more meaningful as we begin this new chapter together.',
-        signature: 'With love and gratitude',
-      },
-      {
-        kicker: 'The celebration',
-        title: 'Save the Date',
-        body:
-          'Join us in Jaipur for an evening of tradition, laughter, music and love as we tie the sacred knot surrounded by those we cherish most.',
-        signature: 'We can’t wait to celebrate with you',
-      },
-    ],
-  },
-
   /* ── Save the Date ──────────────────────────────────────────────────────── */
   saveTheDate: {
     eyebrow: 'Mark your calendar',

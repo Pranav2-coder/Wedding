@@ -6,7 +6,6 @@ import { TIMING, gsap } from '../lib/motion.js';
 import ButterflyDecoration from './ButterflyDecoration.jsx';
 import FloralDecoration from './FloralDecoration.jsx';
 import PhotoMedallion from './PhotoMedallion.jsx';
-import PatrikaBook from './PatrikaBook.jsx';
 import './InvitationIntro.css';
 
 const BUTTERFLIES = [
@@ -52,11 +51,10 @@ export default function InvitationIntro({ phase = 'closed', reducedMotion = fals
         gsap.set(q('.intro__medallion'), { autoAlpha: 0, scale: 0.86, y: 16 });
         gsap.set(
           q(
-            '.intro__invocation, .intro__eyebrow, .intro__lead, .intro__union, .intro__message, .intro__patrika, .intro__details, .intro__cue, .intro__divider',
+            '.intro__invocation, .intro__eyebrow, .intro__lead, .intro__union, .intro__message, .intro__details, .intro__cue, .intro__divider',
           ),
           { autoAlpha: 0, y: 24 },
         );
-        gsap.set(q('.intro__florals'), { autoAlpha: 0, y: 34 });
         gsap.set(q('.intro__divider'), { autoAlpha: 0, scaleX: 0.6 });
         gsap.set(q('.intro__name'), { autoAlpha: 0, y: 34 });
         gsap.set(q('.intro__amp'), { autoAlpha: 0, scale: 0.6, rotation: -14 });
@@ -122,9 +120,8 @@ export default function InvitationIntro({ phase = 'closed', reducedMotion = fals
           .to(q('.intro__amp'), { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.78, ease: 'back.out(1.6)' }, 0.6)
           .to(q('.intro__union'), { autoAlpha: 1, y: 0, duration: 0.75 }, 0.68)
           .to(q('.intro__divider'), { autoAlpha: 1, y: 0, scaleX: 1, duration: 0.7 }, 0.74)
-          .to(q('.intro__message, .intro__patrika'), { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.08 }, 0.82)
+          .to(q('.intro__message'), { autoAlpha: 1, y: 0, duration: 0.8 }, 0.82)
           .to(q('.intro__details'), { autoAlpha: 1, y: 0, duration: 0.75 }, 1.0)
-          .to(q('.intro__florals'), { autoAlpha: 1, y: 0, duration: 1, ease: 'power2.out' }, 0.55)
           .to(q('.intro__cue'), { autoAlpha: 1, y: 0, duration: 0.7 }, 1.15);
 
         introTlRef.current = tl;
@@ -193,10 +190,6 @@ export default function InvitationIntro({ phase = 'closed', reducedMotion = fals
 
             <p className="intro__message">{intro.message}</p>
 
-            <div className="intro__patrika">
-              <PatrikaBook reducedMotion={reducedMotion} />
-            </div>
-
             <div className="intro__details">
               <p className="intro__details-date">{dateInfo.long}</p>
               <p className="intro__details-venue">
@@ -206,11 +199,6 @@ export default function InvitationIntro({ phase = 'closed', reducedMotion = fals
                 </span>
                 <span>{wedding.city}</span>
               </p>
-            </div>
-
-            {/* bouquet spilling over the bottom edge */}
-            <div className="intro__florals" aria-hidden="true">
-              <FloralDecoration variant="intro-bottom" className="intro__florals-art" />
             </div>
 
             {/* butterflies */}

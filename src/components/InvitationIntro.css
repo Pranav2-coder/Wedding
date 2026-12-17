@@ -48,7 +48,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(2.7rem, 9vw, 4rem) clamp(1.2rem, 5.4vw, 3.4rem) clamp(7rem, 24vw, 9rem);
+  padding: clamp(2.7rem, 9vw, 4rem) clamp(1.2rem, 5.4vw, 3.4rem) clamp(2.8rem, 8vw, 3.8rem);
   text-align: center;
   border-radius: 50% 50% var(--corner-r) var(--corner-r) / var(--arch) var(--arch) var(--corner-r) var(--corner-r);
   background:
@@ -260,26 +260,6 @@
   padding: 0 0.15em;
 }
 
-/* ── Bouquet spilling over the bottom edge ───────────────────────────────── */
-
-.intro__florals {
-  position: absolute;
-  right: 0;
-  bottom: clamp(-3.4rem, -5vw, -1.9rem);
-  left: 0;
-  z-index: 3;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.intro__florals-art {
-  width: min(106%, 38rem);
-  max-width: none;
-  height: auto;
-  filter: drop-shadow(0 14px 16px rgba(84, 52, 96, 0.24));
-}
-
 /* ── Butterflies ─────────────────────────────────────────────────────────── */
 
 .intro__butterfly {
@@ -371,7 +351,7 @@
 
   .intro__card {
     --arch: clamp(4rem, 7.4vw, 6.2rem);
-    padding: clamp(2.9rem, 4.4vw, 3.7rem) clamp(2.2rem, 5vw, 3.6rem) 8.6rem;
+    padding: clamp(2.9rem, 4.4vw, 3.7rem) clamp(2.2rem, 5vw, 3.6rem) 3.4rem;
   }
 
   .intro__names {
@@ -418,14 +398,6 @@
     margin: clamp(0.7rem, 1.5vw, 1rem) auto;
   }
 
-  .intro__florals {
-    bottom: -3.4rem;
-  }
-
-  .intro__florals-art {
-    width: min(94%, 30rem);
-  }
-
   .intro__cue {
     margin-top: clamp(3.6rem, 7vw, 4.6rem);
   }
@@ -450,7 +422,7 @@
 
   .intro__card {
     padding-top: 2.5rem;
-    padding-bottom: 6.4rem;
+    padding-bottom: 2.7rem;
   }
 
   .intro__names {

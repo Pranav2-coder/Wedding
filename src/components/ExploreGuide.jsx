@@ -29,13 +29,6 @@ const STEPS = [
     placement: 'bottom',
   },
   {
-    id: 'patrika',
-    selector: '[data-tour="patrika"]',
-    title: 'Wedding Patrika',
-    body: 'Click the book to open and read the invitation.',
-    placement: 'top',
-  },
-  {
     id: 'calendar',
     selector: '[data-tour="calendar"]',
     title: 'Wedding Calendar',
@@ -138,20 +131,19 @@ export default function ExploreGuide({ phase }) {
   // Measure target and position card.
   useLayoutEffect(() => {
     if (!active || !step) return undefined;
+    let rafId = 0;
 
     const measure = () => {
       const el = getTarget(step);
       if (!el) {
         setRect(null);
         setMissing(true);
-        // keep card near center-bottom
         const w = Math.min(340, window.innerWidth - 24);
         setCardPos({ top: window.innerHeight - 220, left: (window.innerWidth - w) / 2 });
         return;
       }
       setMissing(false);
       const r = el.getBoundingClientRect();
-      // Make sure the target is visible (but do not scroll during opening; and opening is blocked above).
       const margin = 120;
       const outOfView = r.top < margin || r.bottom > window.innerHeight - margin;
       if (outOfView) {
@@ -168,7 +160,6 @@ export default function ExploreGuide({ phase }) {
         width: Math.min(window.innerWidth - 16, rr.width + PAD * 2),
         height: Math.min(window.innerHeight - 16, rr.height + PAD * 2),
       };
-      // clamp
       if (padded.left + padded.width > window.innerWidth - 8) padded.width = window.innerWidth - 8 - padded.left;
       if (padded.top + padded.height > window.innerHeight - 8) padded.height = window.innerHeight - 8 - padded.top;
       setRect(padded);
@@ -176,7 +167,6 @@ export default function ExploreGuide({ phase }) {
       const cardW = Math.min(340, window.innerWidth - 24);
       const cardH = cardRef.current?.offsetHeight || 180;
       let top = step.placement === 'top' ? padded.top - cardH - 14 : padded.top + padded.height + 14;
-      // flip if needed
       if (top + cardH > window.innerHeight - 12) top = padded.top - cardH - 14;
       if (top < 12) top = Math.min(window.innerHeight - cardH - 12, padded.top + padded.height + 14);
       let left = padded.left + padded.width / 2 - cardW / 2;
@@ -185,14 +175,21 @@ export default function ExploreGuide({ phase }) {
       setCardPos({ top, left });
     };
 
+    const schedule = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        measure();
+      });
+    };
+
     measure();
-    const raf = window.requestAnimationFrame(measure);
-    window.addEventListener('resize', measure);
-    window.addEventListener('scroll', measure, true);
+    window.addEventListener('resize', schedule);
+    window.addEventListener('scroll', schedule, { passive: true, capture: true });
     return () => {
-      window.cancelAnimationFrame(raf);
-      window.removeEventListener('resize', measure);
-      window.removeEventListener('scroll', measure, true);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('scroll', schedule, true);
     };
   }, [active, step, index, phase]);
 

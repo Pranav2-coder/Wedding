@@ -1,5 +1,5 @@
-import { useLayoutEffect, useMemo, useRef } from 'react';
-import { CalendarDays, MapPin } from 'lucide-react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { CalendarDays, Hand, MapPin } from 'lucide-react';
 import { weddingData } from '../data/weddingData.js';
 import { WEEKDAYS, buildMonthGrid, getWeddingDateInfo, resolveMarkerStartDay } from '../lib/calendar.js';
 import { gsap } from '../lib/motion.js';
@@ -22,9 +22,35 @@ const BUTTERFLIES = [
   { key: 'b', tone: 'lavender', driftX: -9, driftY: 10, driftRot: -6, duration: 3.7, flap: 0.58 },
 ];
 
+const INFO_REVEALED_KEY = 'wedding.invite.infoRevealed.v1';
+
 export default function SaveTheDate({ reducedMotion = false }) {
   const sectionRef = useRef(null);
+  const infoRef = useRef(null);
   const { saveTheDate, wedding } = weddingData;
+
+  // When/Where card is revealed by touch; remember it for this session.
+  const [revealed, setRevealed] = useState(() => {
+    try {
+      return window.sessionStorage.getItem(INFO_REVEALED_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const isInfoRevealed = revealed || reducedMotion;
+
+  const handleRevealInfo = () => {
+    if (isInfoRevealed) return;
+    setRevealed(true);
+    try {
+      window.sessionStorage.setItem(INFO_REVEALED_KEY, '1');
+    } catch {
+      // storage unavailable — reveal still works for this view
+    }
+    window.requestAnimationFrame(() => {
+      infoRef.current?.focus({ preventScroll: true });
+    });
+  };
 
   const dateInfo = useMemo(() => getWeddingDateInfo(wedding.isoDate), [wedding.isoDate]);
   const cells = useMemo(() => buildMonthGrid(dateInfo.year, dateInfo.month), [dateInfo.year, dateInfo.month]);
@@ -59,7 +85,6 @@ export default function SaveTheDate({ reducedMotion = false }) {
       gsap.set(q('.cal__card'), { autoAlpha: 0, y: 46, scale: 0.965 });
       gsap.set(q('.cal__bow-art'), { autoAlpha: 0, y: -12, scale: 0.78 });
       gsap.set(q('.cal__cell'), { autoAlpha: 0, y: 10, scale: 0.86 });
-      gsap.set(q('.std__info-item'), { autoAlpha: 0, y: 24 });
       gsap.set(q('.std__note'), { autoAlpha: 0, y: 14 });
       gsap.set(marker, { autoAlpha: 0, scale: 0.6 });
       gsap.set(q('.cal__day-bloom'), { autoAlpha: 0, scale: 0.4, rotation: -20 });
@@ -139,12 +164,13 @@ export default function SaveTheDate({ reducedMotion = false }) {
           landAt + 0.05,
         );
 
+      // The When/Where card itself is revealed by touch (see handleRevealInfo);
+      // only the closing note keeps its scroll reveal here.
       gsap
         .timeline({
           scrollTrigger: { trigger: section.querySelector('.std__info'), start: 'top 88%', once: true },
           defaults: { ease: 'power3.out' },
         })
-        .to(q('.std__info-item'), { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.12 })
         .to(q('.std__note'), { autoAlpha: 1, y: 0, duration: 0.6 }, 0.32);
 
       q('.std__sprig').forEach((sprig, index) => {
@@ -277,25 +303,54 @@ export default function SaveTheDate({ reducedMotion = false }) {
           ))}
         </div>
 
-        <dl className="std__info">
-          <div className="std__info-item">
-            <span className="std__info-icon" aria-hidden="true"><CalendarDays size={20} strokeWidth={1.5} /></span>
-            <div className="std__info-copy">
-              <dt className="eyebrow std__info-label">{saveTheDate.whenLabel}</dt>
-              <dd className="std__info-value">{dateInfo.long}</dd>
-              <dd className="std__info-sub">{wedding.time}</dd>
+        <div className={`std__info-reveal${isInfoRevealed ? ' is-revealed' : ''}`}>
+          <dl
+            id="std-info"
+            className="std__info"
+            ref={infoRef}
+            tabIndex={-1}
+            inert={!isInfoRevealed || undefined}
+            aria-hidden={!isInfoRevealed || undefined}
+            aria-label={`${saveTheDate.whenLabel} and ${saveTheDate.whereLabel}`}
+          >
+            <div className="std__info-item">
+              <span className="std__info-icon" aria-hidden="true"><CalendarDays size={20} strokeWidth={1.5} /></span>
+              <div className="std__info-copy">
+                <dt className="eyebrow std__info-label">{saveTheDate.whenLabel}</dt>
+                <dd className="std__info-value">{dateInfo.long}</dd>
+                <dd className="std__info-sub">{wedding.time}</dd>
+              </div>
             </div>
-          </div>
 
-          <div className="std__info-item">
-            <span className="std__info-icon" aria-hidden="true"><MapPin size={20} strokeWidth={1.5} /></span>
-            <div className="std__info-copy">
-              <dt className="eyebrow std__info-label">{saveTheDate.whereLabel}</dt>
-              <dd className="std__info-value">{wedding.venue}</dd>
-              <dd className="std__info-sub">{wedding.city}</dd>
+            <div className="std__info-item">
+              <span className="std__info-icon" aria-hidden="true"><MapPin size={20} strokeWidth={1.5} /></span>
+              <div className="std__info-copy">
+                <dt className="eyebrow std__info-label">{saveTheDate.whereLabel}</dt>
+                <dd className="std__info-value">{wedding.venue}</dd>
+                <dd className="std__info-sub">{wedding.city}</dd>
+              </div>
             </div>
-          </div>
-        </dl>
+          </dl>
+
+          <button
+            type="button"
+            className="std__info-prompt"
+            onClick={handleRevealInfo}
+            tabIndex={isInfoRevealed ? -1 : 0}
+            aria-expanded={isInfoRevealed}
+            aria-controls="std-info"
+            aria-hidden={isInfoRevealed || undefined}
+            aria-label="Touch to reveal the wedding date and venue"
+          >
+            <span className="std__info-prompt-icon" aria-hidden="true">
+              <Hand size={20} strokeWidth={1.5} />
+            </span>
+            <span className="std__info-prompt-title">Touch to reveal</span>
+            <span className="std__info-prompt-sub">
+              {saveTheDate.whenLabel} &amp; {saveTheDate.whereLabel}
+            </span>
+          </button>
+        </div>
 
         <p className="std__note">
           <span className="std__note-ornament" aria-hidden="true" />
