@@ -1,0 +1,48 @@
+.bg-music {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: calc(max(14px, env(safe-area-inset-bottom)) + 58px);
+  z-index: 55;
+}
+
+.bg-music__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.68rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(178, 137, 72, 0.5);
+  background: rgba(255, 250, 246, 0.94);
+  color: var(--plum-700);
+  box-shadow: 0 10px 24px -16px rgba(45, 24, 52, 0.55);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: var(--font-sans);
+}
+
+.bg-music__btn:hover { background: #fff; }
+.bg-music__btn:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 3px;
+}
+
+.bg-music__icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.bg-music__label {
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .bg-music__label { display: none; }
+  .bg-music__btn { padding: 0.72rem; }
+  .bg-music { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 54px); }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "aarav-weds-anaya-invitation",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A premium animated Indian wedding invitation — pastel lavender & blush, satin ribbons, wax seal and florals.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.93.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}

@@ -1,0 +1,106 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   PHOTO MEDALLION — oval gold frame with an illustrated placeholder
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.medallion {
+  position: relative;
+  width: clamp(108px, 26vw, 134px);
+  margin: 0 auto;
+}
+
+.medallion__ring {
+  padding: 5px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(178, 137, 72, 0.82);
+  background: linear-gradient(160deg, #fffaf1 0%, #f8ebf1 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 18px 30px -20px rgba(61, 41, 73, 0.45);
+}
+
+.medallion__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding-bottom: 0.4rem;
+  aspect-ratio: 0.84;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid rgba(178, 137, 72, 0.42);
+  background:
+    radial-gradient(110% 80% at 28% 16%, #fffaf4 0%, rgba(255, 250, 244, 0) 55%),
+    radial-gradient(120% 100% at 80% 96%, #f6d5de 0%, rgba(246, 213, 222, 0) 60%),
+    linear-gradient(160deg, #f0e2f6 0%, #f6e2ee 55%, #fbe8e8 100%);
+}
+
+.medallion__inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--texture-grain);
+  background-size: 160px 160px;
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+}
+
+.medallion__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.medallion__monogram {
+  font-size: clamp(1.85rem, 6.2vw, 2.35rem);
+  line-height: 0.9;
+  padding: 0.1em 0.12em 0.12em;
+  color: transparent;
+  background: linear-gradient(165deg, #dcb875 0%, #bd944f 45%, #9a743a 75%, #cfa860 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: translateY(0.08em);
+}
+
+.medallion__flourish {
+  width: 56%;
+  height: auto;
+  opacity: 0.95;
+}
+
+.medallion__caption {
+  position: absolute;
+  top: calc(100% + 0.95rem);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-sans);
+  font-size: clamp(0.46rem, 0.44rem + 0.12vw, 0.54rem);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--plum-600);
+}
+
+.medallion__gem {
+  position: absolute;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  background: linear-gradient(135deg, var(--gold-200), var(--gold-400) 55%, var(--gold-600));
+  box-shadow: 0 0 0 3px #fffaf6;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.medallion__gem--top {
+  top: -5px;
+}
+
+.medallion__gem--bottom {
+  bottom: -5px;
+}
